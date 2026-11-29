@@ -1,8 +1,8 @@
-# Detour
+# <img src="docs/icon.png" width="40" alt="" align="top"> Detour
 
 A Mac menu-bar app that sends **only Spotify** to your Bluetooth speaker. Every other sound (videos, calls, notifications) stays on your Mac.
 
-<img src="docs/icon.png" width="96" alt="Detour icon">
+<img src="docs/demo.gif" width="640" alt="Animation of the Detour logo: a road rises, then forks. The straight road is labeled 'Everything else stays on your Mac' and the branch is labeled 'Spotify goes to the speaker'.">
 
 ## How to use it
 
@@ -43,6 +43,8 @@ Only needs the Xcode Command Line Tools (`xcode-select --install`).
 scripts/package.sh 0.1.0      # builds dist/Detour.app and dist/Detour-0.1.0.dmg
 dist/Detour.app/Contents/MacOS/Detour --probe   # lists Spotify processes and output devices
 ```
+
+To redraw the README animation: `swift scripts/make_demo_gif.swift docs/demo.gif`.
 
 Every local build gets a new ad-hoc signature, so macOS asks for the audio permission again after each rebuild.
 
