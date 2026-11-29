@@ -61,6 +61,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         login.target = self
         login.state = SMAppService.mainApp.status == .enabled ? .on : .off
         menu.addItem(login)
+        menu.addItem(.separator())
+        let about = NSMenuItem(title: "About Detour", action: #selector(openAbout(_:)), keyEquivalent: "")
+        about.target = self
+        menu.addItem(about)
         menu.addItem(NSMenuItem(title: "Quit Detour", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
 
         refreshHeader()
@@ -115,6 +119,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func pickSpeaker(_ sender: NSMenuItem) {
         router.preferredSpeakerUID = sender.representedObject as? String
+    }
+
+    @objc private func openAbout(_ sender: NSMenuItem) {
+        NSWorkspace.shared.open(URL(string: "https://github.com/anujbhatt/detour")!)
     }
 
     @objc private func toggleLogin(_ sender: NSMenuItem) {
