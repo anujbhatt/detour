@@ -14,15 +14,15 @@ trap 'rm -rf "$WORK"' EXIT
 cd "$ROOT"
 rm -rf "$DIST" && mkdir -p "$DIST"
 
-echo "Building release binary"
-if swift build -c release --arch arm64 --arch x86_64 >/dev/null 2>&1; then
-  BIN="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)/Detour"
-  echo "  universal (Apple silicon + Intel)"
-else
-  swift build -c release
-  BIN="$(swift build -c release --show-bin-path)/Detour"
-  echo "  $(uname -m) only (universal builds need full Xcode)"
-fi
+echo "Building universal binary (Apple silicon + Intel)"
+for arch in arm64 x86_64; do
+  swift build -c release --triple "$arch-apple-macosx14.4"
+done
+BIN="$WORK/Detour"
+lipo -create \
+  .build/arm64-apple-macosx/release/Detour \
+  .build/x86_64-apple-macosx/release/Detour \
+  -output "$BIN"
 
 echo "Assembling Detour.app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
