@@ -6,7 +6,8 @@ import UniformTypeIdentifiers
 
 let outPath = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "docs/demo.gif"
 let width = 800, height = 400
-let orange = CGColor(srgbRed: 0.95, green: 0.55, blue: 0.13, alpha: 1)
+// Near Spotify green (#1EBE5D), deliberately not their exact #1DB954 or #1ED760.
+let background = CGColor(srgbRed: 0x1E / 255.0, green: 0xBE / 255.0, blue: 0x5D / 255.0, alpha: 1)
 let ink = NSColor(srgbRed: 0.08, green: 0.08, blue: 0.08, alpha: 1)
 
 // The mark uses the app icon's 24pt grid (y down), centered on the canvas.
@@ -31,7 +32,7 @@ func render(_ f: Frame) -> CGImage {
                         space: CGColorSpace(name: CGColorSpace.sRGB)!,
                         bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
     ctx.translateBy(x: 0, y: CGFloat(height)); ctx.scaleBy(x: 1, y: -1) // y down, like the grid
-    ctx.setFillColor(orange); ctx.fill(CGRect(x: 0, y: 0, width: width, height: height))
+    ctx.setFillColor(background); ctx.fill(CGRect(x: 0, y: 0, width: width, height: height))
 
     ctx.setStrokeColor(ink.withAlphaComponent(f.fade).cgColor)
     ctx.setLineWidth(2.6 * s); ctx.setLineCap(.round); ctx.setLineJoin(.round)
