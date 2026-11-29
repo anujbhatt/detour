@@ -2,7 +2,7 @@
 
 A Mac menu-bar app that sends **only Spotify** to your Bluetooth speaker. Every other sound (videos, calls, notifications) stays on your Mac.
 
-<img src="docs/demo.gif" width="640" alt="Animation of the Detour logo: a road rises, then forks. The straight road is labeled 'Everything else stays on your Mac' and the branch is labeled 'Spotify goes to the speaker'.">
+<img src="docs/demo.gif" width="640" alt="Animation of the Detour logo: a road rises, then forks. The straight road is labeled 'Everything else stays on your Mac' and the branch is labeled 'Spotify goes to your Bluetooth speaker'.">
 
 ## How to use it
 

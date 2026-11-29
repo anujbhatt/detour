@@ -62,7 +62,32 @@ func render(_ f: Frame) -> CGImage {
         text.draw(in: CGRect(x: alignRight ? point.x - w : point.x, y: point.y - 4, width: w, height: 80))
     }
     label("Everything else", "stays on your Mac", alpha: f.left, at: CGPoint(x: p(9, 3).x - 34, y: p(9, 3).y - 14), alignRight: true)
-    label("Spotify", "goes to the speaker", alpha: f.right, at: CGPoint(x: p(19, 6).x + 36, y: p(19, 6).y - 30), alignRight: false)
+    if f.right > 0 { // "Spotify / goes to your [Bluetooth] speaker", left-aligned after the arrow.
+        let color = ink.withAlphaComponent(f.right * f.fade)
+        let x = p(19, 6).x + 36, y = p(19, 6).y - 34
+        let title = NSAttributedString(string: "Spotify", attributes: [.font: NSFont.systemFont(ofSize: 26, weight: .bold), .foregroundColor: color])
+        title.draw(at: CGPoint(x: x, y: y))
+        let detailFont = NSFont.systemFont(ofSize: 20, weight: .medium)
+        let before = NSAttributedString(string: "goes to your ", attributes: [.font: detailFont, .foregroundColor: color])
+        let after = NSAttributedString(string: " speaker", attributes: [.font: detailFont, .foregroundColor: color])
+        let lineY = y + title.size().height + 1
+        before.draw(at: CGPoint(x: x, y: lineY))
+        // Bluetooth rune, sized to the capital letters and sitting on the text baseline.
+        let h = detailFont.capHeight + 3, w = h * 0.55
+        let baseline = lineY + detailFont.ascender
+        let left = x + before.size().width + 1, top = baseline - h + 1.5, cx = left + w / 2
+        ctx.saveGState()
+        ctx.setStrokeColor(color.cgColor); ctx.setLineWidth(1.9); ctx.setLineCap(.round); ctx.setLineJoin(.round)
+        ctx.move(to: CGPoint(x: left, y: top + h * 0.27))
+        ctx.addLine(to: CGPoint(x: left + w, y: top + h * 0.75))
+        ctx.addLine(to: CGPoint(x: cx, y: top + h))
+        ctx.addLine(to: CGPoint(x: cx, y: top))
+        ctx.addLine(to: CGPoint(x: left + w, y: top + h * 0.25))
+        ctx.addLine(to: CGPoint(x: left, y: top + h * 0.73))
+        ctx.strokePath()
+        ctx.restoreGState()
+        after.draw(at: CGPoint(x: left + w + 1, y: lineY))
+    }
     NSGraphicsContext.restoreGraphicsState()
     return ctx.makeImage()!
 }
