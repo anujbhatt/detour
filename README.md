@@ -8,7 +8,7 @@ A Mac menu-bar app that sends **only Spotify** to your Bluetooth speaker. Every 
 
 ## How to use it
 
-1. Connect your Bluetooth speaker (for example a JBL PartyBox) to your Mac.
+1. Connect your Bluetooth speaker (e.g., Bose, JBL etc) to your Mac.
 2. Open Detour. The forked-road icon shows up in the menu bar.
 3. Play something in Spotify. It plays on the speaker, and everything else stays on the Mac.
 
