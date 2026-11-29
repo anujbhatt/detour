@@ -1,4 +1,4 @@
-// Renders the Detour app icon (road-sign orange, black detour arrow) as a 1024px PNG.
+// Renders the Detour app icon (green, black detour arrow) as a 1024px PNG.
 // Usage: swift scripts/make_icon.swift <output.png>
 import AppKit
 
@@ -9,7 +9,7 @@ let image = NSImage(size: NSSize(width: size, height: size), flipped: false) { r
     let inset: CGFloat = 100
     let tile = rect.insetBy(dx: inset, dy: inset)
     let shape = NSBezierPath(roundedRect: tile, xRadius: 185, yRadius: 185)
-    NSColor(srgbRed: 0.95, green: 0.55, blue: 0.13, alpha: 1).setFill() // detour-sign orange
+    NSColor(srgbRed: 0x1E / 255.0, green: 0xBE / 255.0, blue: 0x5D / 255.0, alpha: 1).setFill() // same green as docs/demo.gif
     shape.fill()
 
     // Same artwork as the menu bar mark, on a 24pt grid.
