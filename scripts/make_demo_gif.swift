@@ -101,6 +101,7 @@ steps(18) { Frame(bar: 1, fork: easeOut($0), arrow: 0, left: 0, right: 0, fade: 
 steps(6) { Frame(bar: 1, fork: 1, arrow: easeOut($0), left: 0, right: 0, fade: 1, delay: 0.04) }
 // Spotify's label first (it's the point), then everything else.
 steps(8) { Frame(bar: 1, fork: 1, arrow: 1, left: 0, right: easeOut($0), fade: 1, delay: 0.04) }
+frames[frames.count - 1].delay = 1.0 // Pause on the Spotify label before the next one.
 steps(8) { Frame(bar: 1, fork: 1, arrow: 1, left: easeOut($0), right: 1, fade: 1, delay: 0.04) }
 frames[frames.count - 1].delay = 2.6 // Hold the finished picture.
 steps(8) { Frame(bar: 1, fork: 1, arrow: 1, left: 1, right: 1, fade: 1 - $0, delay: 0.04) }
