@@ -65,6 +65,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let about = NSMenuItem(title: "About Detour", action: #selector(openAbout(_:)), keyEquivalent: "")
         about.target = self
         menu.addItem(about)
+        let support = NSMenuItem(title: "Support Detour", action: #selector(openSupport(_:)), keyEquivalent: "")
+        support.target = self
+        menu.addItem(support)
         menu.addItem(NSMenuItem(title: "Quit Detour", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
 
         refreshHeader()
@@ -123,6 +126,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func openAbout(_ sender: NSMenuItem) {
         NSWorkspace.shared.open(URL(string: "https://github.com/anujbhatt/detour")!)
+    }
+
+    @objc private func openSupport(_ sender: NSMenuItem) {
+        NSWorkspace.shared.open(URL(string: "https://github.com/sponsors/anujbhatt")!)
     }
 
     @objc private func toggleLogin(_ sender: NSMenuItem) {

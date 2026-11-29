@@ -50,6 +50,10 @@ To redraw the README animation: `swift scripts/make_demo_gif.swift docs/demo.gif
 
 Every local build gets a new ad-hoc signature, so macOS asks for the audio permission again after each rebuild.
 
+## Support Detour
+
+Detour is free. If you find it useful, you can [sponsor it on GitHub](https://github.com/sponsors/anujbhatt), or click **Support Detour** in its menu.
+
 ## Not affiliated with Spotify
 
 Detour is an independent project. Spotify is a trademark of Spotify AB.
