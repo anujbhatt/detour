@@ -37,17 +37,6 @@ Requires **macOS 14.4 or later**.
 
 Bluetooth adds roughly 150–250 ms of delay. That's fine for music, but noticeable for Spotify video.
 
-## Build from source
-
-Only needs the Xcode Command Line Tools (`xcode-select --install`).
-
-```bash
-scripts/package.sh 0.1.0      # builds dist/Detour.app and dist/Detour-0.1.0.dmg
-dist/Detour.app/Contents/MacOS/Detour --probe   # lists Spotify processes and output devices
-```
-
-Every local build gets a new ad-hoc signature, so macOS asks for the audio permission again after each rebuild.
-
 ## Support Detour
 
 Detour is free. If you find it useful, you can [sponsor it on GitHub](https://github.com/sponsors/anujbhatt), or click **Support Detour** in its menu.
