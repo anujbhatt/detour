@@ -46,8 +46,6 @@ scripts/package.sh 0.1.0      # builds dist/Detour.app and dist/Detour-0.1.0.dmg
 dist/Detour.app/Contents/MacOS/Detour --probe   # lists Spotify processes and output devices
 ```
 
-To redraw the README animation: `swift scripts/make_demo_gif.swift docs/demo.gif`.
-
 Every local build gets a new ad-hoc signature, so macOS asks for the audio permission again after each rebuild.
 
 ## Support Detour
